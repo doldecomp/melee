@@ -1036,6 +1036,7 @@ void dat_reader_counted(DatArchive* a, uint32_t offset, int32_t pointer,
     {
         void* block = dat_reader_plain_array(a, value, raw, e, count);
         dat_reader_typed_extent(a, value, raw, count);
+        dat_reader_relocated_words(a, value, value + count * size);
         if (!dat_reader_visit(a, value, e)) {
             dat_reader_store_pointer(slot, block);
             return;
@@ -1043,7 +1044,6 @@ void dat_reader_counted(DatArchive* a, uint32_t offset, int32_t pointer,
         dat_reader_reached(a, value, e);
         dat_reader_set_native(a, value, e, block);
         dat_reader_store_pointer(slot, block);
-        dat_reader_relocated_words(a, value, value + count * size);
         return;
     }
     /* None: where it points, which nothing reads */

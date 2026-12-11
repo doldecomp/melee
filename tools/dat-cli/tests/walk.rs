@@ -619,7 +619,7 @@ fn shapes() -> (TypeGraph, Vec<u8>, Vec<u32>) {
 #[test]
 fn vertex_arrays_reach_the_largest_index_of_every_shape() {
     let (graph, data, relocs) = shapes();
-    let archive = Archive {
+    let mut archive = Archive {
         header: ArchiveHeader {
             file_size: 0,
             data_size: data.len() as u32,
@@ -648,6 +648,22 @@ fn vertex_arrays_reach_the_largest_index_of_every_shape() {
         assert!(walked.issues.is_empty(), "{:?}", walked.issues);
         assert!(walked.objects.contains_key(&0xC0));
         assert_eq!(walked.extents.get(&0xC0), Some(&end), "{roots:?}");
+    }
+
+    // Only the longer lists reach this relocated word in the vertex data.
+    archive.relocs.push(0xD0);
+    archive.header.reloc_count += 1;
+    for roots in [[0, 0x10], [0x10, 0], [0, 0xA0], [0xA0, 0]] {
+        let mut walker = Walker::new(&graph, &canonical, &macros, &archive);
+        for root in roots {
+            walker.root(root, 7, "shape", &[]);
+        }
+        let walked = walker.finish();
+        assert_eq!(walked.issues.len(), 1, "{roots:?}");
+        assert!(matches!(
+            walked.issues.first(),
+            Some(Issue::RelocatedScalar { at: 0xD0, .. })
+        ));
     }
 }
 

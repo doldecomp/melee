@@ -496,7 +496,8 @@ static void test_byte_scripts(void)
 /// at 0x20; the second uses 0x50. Both lists reference 4-byte positions at
 /// 0xC0. Display lists at 0x80, 0x88 and 0x90 use indices up to 2, 5 and 7.
 /// Export the first `publics` shapes as "a", "b" and "c".
-static size_t build_shapes(unsigned char* f, size_t publics)
+static size_t build_shapes(unsigned char* f, size_t publics,
+                           bool relocate_vertex)
 {
     static const uint32_t shape_relocs[] = { 0x00, 0x04, 0x10, 0x14,
                                              0x34, 0x64, 0xA0, 0xA4 };
@@ -534,6 +535,10 @@ static size_t build_shapes(unsigned char* f, size_t publics)
     for (size_t i = 0; i < 8; i++, at += 4) {
         put32(at, shape_relocs[i]);
     }
+    if (relocate_vertex) {
+        put32(at, 0xD0);
+        at += 4;
+    }
     for (uint32_t i = 0; i < publics; i++, at += 8) {
         put32(at, shapes[i][0]);
         put32(at + 4, i * 2);
@@ -543,7 +548,7 @@ static size_t build_shapes(unsigned char* f, size_t publics)
     size_t size = (size_t) (at - f);
     put32(f, (uint32_t) size);
     put32(f + 4, SHAPE_DATA);
-    put32(f + 8, 8);
+    put32(f + 8, 8 + relocate_vertex);
     put32(f + 12, (uint32_t) publics);
     return size;
 }
@@ -562,7 +567,7 @@ static void test_vertex_arrays(void)
     };
     for (size_t i = 0; i < 3; i++) {
         unsigned char file[0x200];
-        size_t size = build_shapes(file, cases[i].publics);
+        size_t size = build_shapes(file, cases[i].publics, false);
         const DatSchema* schemas[] = { &schema, &fixture_vertex_lazy_schema };
         for (size_t k = 0; k < DAT_COUNTOF(schemas); k++) {
             DatArchive* a = dat_open(schemas[k], file, size, NULL);
@@ -590,11 +595,33 @@ static void test_vertex_arrays(void)
     }
 }
 
+static void test_vertex_relocation(void)
+{
+    /* Only b and c reach the relocated word. a and c share descriptors. */
+    const char* orders[] = { "ab", "ba", "ac", "ca" };
+    for (size_t i = 0; i < DAT_COUNTOF(orders); i++) {
+        unsigned char file[0x200];
+        size_t size = build_shapes(file, 3, true);
+        DatArchive* a = dat_open(&schema, file, size, NULL);
+        CHECK(a != NULL);
+        if (a == NULL) {
+            continue;
+        }
+        for (const char* p = orders[i]; *p; p++) {
+            CHECK(dat_public(a, (const char[]){ *p, 0 }, T_SHAPE) != NULL);
+        }
+        char* text = trace(a);
+        CHECK(contains(text, "issue relocated-scalar 0xD0 0x0\n"));
+        free(text);
+        dat_close(a);
+    }
+}
+
 static void test_vertex_extent_fallback(void)
 {
     for (unsigned order = 0; order < 3; order++) {
         unsigned char file[0x200];
-        size_t size = build_shapes(file, 1);
+        size_t size = build_shapes(file, 1, false);
         DatArchive* a = dat_open(&schema, file, size, NULL);
         CHECK(a != NULL);
         if (a == NULL) {
@@ -627,7 +654,7 @@ static void test_vertex_invalid_values(void)
                                    &fixture_vertex_invalid3_schema };
     for (size_t i = 0; i < DAT_COUNTOF(schemas); i++) {
         unsigned char file[0x200];
-        size_t size = build_shapes(file, 1);
+        size_t size = build_shapes(file, 1, false);
         DatArchive* a = dat_open(schemas[i], file, size, NULL);
         CHECK(a != NULL);
         if (a == NULL) {
@@ -648,7 +675,7 @@ static void test_nbt3_indices(void)
 {
     for (unsigned attr = 10; attr <= 25; attr += 15) {
         unsigned char file[0x200];
-        size_t size = build_shapes(file, 1);
+        size_t size = build_shapes(file, 1, false);
         unsigned char* d = file + 0x20;
         put32(d + 8, 16);
         put32(d + 0x20, attr);
@@ -854,6 +881,7 @@ int main(void)
     test_byte_scripts();
     test_tagged_plain_union_size();
     test_vertex_arrays();
+    test_vertex_relocation();
     test_vertex_extent_fallback();
     test_vertex_invalid_values();
     test_nbt3_indices();

@@ -849,14 +849,14 @@ impl<'a> Walker<'a> {
                 return;
             };
             self.typed_extent(value, raw, count);
-            if !self.visited.insert((value, id)) {
-                return;
+            if self.visited.insert((value, id)) {
+                self.reached(value, id, Some(raw));
+                self.walk
+                    .paths
+                    .entry(value)
+                    .or_insert_with(|| format!("{path}->"));
             }
-            self.reached(value, id, Some(raw));
-            self.walk
-                .paths
-                .entry(value)
-                .or_insert_with(|| format!("{path}->"));
+            // A later display list can reach beyond the first view.
             let end = value + (count * size) as u32;
             let mut words: Vec<_> = self
                 .relocs
