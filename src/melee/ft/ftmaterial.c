@@ -1,5 +1,7 @@
 #include "ftmaterial.h"
 
+#include <stddef.h>
+
 #include "fighter.h"
 #include "forward.h"
 #include "ft_0C8C.h"
@@ -18,41 +20,65 @@
 #include <sysdolphin/baselib/tev.h>
 #include <sysdolphin/baselib/tobj.h>
 
-HSD_MObjInfo ftMObj = { ftMaterial_800BF260 };
+typedef char
+    ft_tev_off[(offsetof(struct ft_MObjInfo, tevdesc_tmpl) == 0x50) ? 1 : -1];
+typedef char
+    ft_texp_off[(offsetof(struct ft_MObjInfo, texp_tmpl) == 0xC4) ? 1 : -1];
 
-struct ft_MObjInfo {
-    HSD_MObjInfo parent;
-    HSD_TevDesc tevdesc_tmpl;
-    HSD_TECnst texp_tmpl;
-};
-
-static HSD_TevDesc ftMaterial_803C69D0 = {
-    NULL,
-    TEVCONF_MODE,
-    GX_TEVSTAGE0,
-    GX_TEXCOORD_NULL,
-    GX_TEXCOORD_NULL,
-    GX_COLOR_NULL,
-    { {
-        GX_TEV_ADD,   GX_CC_CPREV,    GX_CC_ZERO,     GX_CC_ZERO,
-        GX_CC_ZERO,   GX_CS_SCALE_1,  GX_TB_ZERO,     GX_ENABLE,
-        GX_TEVPREV,   GX_TEV_ADD,     GX_CA_ZERO,     GX_CA_ZERO,
-        GX_CA_ZERO,   GX_CA_APREV,    GX_CS_SCALE_1,  GX_TB_ZERO,
-        GX_DISABLE,   GX_TEVPREV,     GX_TC_LINEAR,   GX_TEV_SWAP0,
-        GX_TEV_SWAP0, GX_TEV_KCSEL_1, GX_TEV_KASEL_1,
-    } },
-};
-
-static HSD_TECnst ftMaterial_803C6A44 = {
-    HSD_TE_CNST, NULL, NULL, HSD_TE_RGB, HSD_TE_U8, 0xFF, 0xFF, 0, 0,
+struct ft_MObjInfo ftMObj = {
+    { ftMaterial_800BF260 },
+    {
+        NULL,
+        TEVCONF_MODE,
+        GX_TEVSTAGE0,
+        GX_TEXCOORD_NULL,
+        GX_TEXCOORD_NULL,
+        GX_COLOR_NULL,
+        { {
+            GX_TEV_ADD,
+            GX_CC_CPREV,
+            GX_CC_ZERO,
+            GX_CC_ZERO,
+            GX_CC_ZERO,
+            GX_CS_SCALE_1,
+            GX_TB_ZERO,
+            GX_ENABLE,
+            GX_TEVPREV,
+            GX_TEV_ADD,
+            GX_CA_ZERO,
+            GX_CA_ZERO,
+            GX_CA_ZERO,
+            GX_CA_APREV,
+            GX_CS_SCALE_1,
+            GX_TB_ZERO,
+            GX_DISABLE,
+            GX_TEVPREV,
+            GX_TC_LINEAR,
+            GX_TEV_SWAP0,
+            GX_TEV_SWAP0,
+            GX_TEV_KCSEL_1,
+            GX_TEV_KASEL_1,
+        } },
+    },
+    {
+        HSD_TE_CNST,
+        NULL,
+        NULL,
+        HSD_TE_RGB,
+        HSD_TE_U8,
+        0xFF,
+        0xFF,
+        0,
+        0,
+    },
 };
 
 void ftMaterial_800BF260(void)
 {
-    hsdInitClassInfo(&ftMObj.parent, &hsdMObj.parent,
+    hsdInitClassInfo(&ftMObj.parent.parent, &hsdMObj.parent,
                      "sysdolphin_base_library", "ft_mobj",
                      sizeof(HSD_MObjInfo), sizeof(HSD_MObj));
-    ftMObj.setup = (HSD_MObjSetupFunc) (Event) ftMaterial_800BF2B8;
+    ftMObj.parent.setup = (HSD_MObjSetupFunc) (Event) ftMaterial_800BF2B8;
 }
 
 void ftMaterial_800BF2B8(HSD_MObj* mobj, u32 rendermode, u32 unused)
@@ -159,7 +185,7 @@ HSD_TExp* ftMaterial_800BF534(Fighter* fp, HSD_MObj* mobj, HSD_TExp* texp,
     HSD_TevDesc sp_tevdesc;
     s32 reg;
     bool chk;
-    struct ft_MObjInfo* info = (struct ft_MObjInfo*) &ftMObj;
+    struct ft_MObjInfo* info = &ftMObj;
     ColorOverlay* overlay = ftCo_800C0658(fp);
 
     if (overlay->x7C_flag2 && overlay->x7C_light_enable) {
@@ -213,7 +239,7 @@ void ftMaterial_800BF6BC(Fighter* fp, HSD_MObj* mobj, HSD_TExp* texp)
     s32 var_r3;
     ColorOverlay* overlay;
     s32 var_r5;
-    struct ft_MObjInfo* info = (struct ft_MObjInfo*) &ftMObj;
+    struct ft_MObjInfo* info = &ftMObj;
 
     if (!fp->x2223_b3) {
         overlay = ftCo_800C0658(fp);

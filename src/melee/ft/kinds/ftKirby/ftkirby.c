@@ -2979,7 +2979,7 @@ void ftKb_SpecialN_800EF0E4(Fighter_GObj* gobj, int arg1, u8* arg2)
                 *(HSD_DObj**) ((u8*) dst + dst_off) = dobj;
                 mobj = dobj->mobj;
                 if (mobj != NULL) {
-                    hsdChangeClass(mobj, &ftMObj);
+                    hsdChangeClass(mobj, &ftMObj.parent);
                 }
                 dobj = (dobj != NULL) ? dobj->next : NULL;
                 dst_off += 4;
@@ -3087,7 +3087,7 @@ void ftKb_SpecialN_800EF438(Fighter_GObj* gobj, KirbyHatStruct* hat)
                     *(HSD_DObj**) ((u8*) dst + dst_off) = dobj;
                     mobj = dobj->mobj;
                     if (mobj != NULL) {
-                        hsdChangeClass(mobj, &ftMObj);
+                        hsdChangeClass(mobj, &ftMObj.parent);
                     }
                     dobj = (dobj != NULL) ? dobj->next : NULL;
                     dst_off += 4;

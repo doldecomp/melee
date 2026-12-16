@@ -16,6 +16,6 @@
 /* 0BF6BC */ void ftMaterial_800BF6BC(Fighter* fp, HSD_MObj* mobj,
                                       HSD_TExp* texp);
 /* 0BFB4C */ void ftMaterial_800BFB4C(Fighter_GObj* gobj, GXColor* diffuse);
-/* 3C6980 */ extern HSD_MObjInfo ftMObj;
+/* 3C6980 */ extern struct ft_MObjInfo ftMObj;
 
 #endif
