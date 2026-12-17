@@ -478,7 +478,7 @@ void AXDriverInterp(HSD_SM* v)
     }
 }
 
-static void AXDriverCallback(void)
+static void AXDriverCallback(s32 unused)
 {
     HSD_SM* v;
     HSD_SM* next;
