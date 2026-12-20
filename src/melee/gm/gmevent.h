@@ -36,16 +36,16 @@ struct gm_event_char_list {
 /// Per-level match init data; shares its first two bytes' bitfield layout
 /// with #StartMeleeRules.
 struct gm_evinit {
-    /* 0x00 */ u32 x0_0 : 3;
-    /* 0x00 */ u32 x0_3 : 3;
-    /* 0x00 */ u32 x0_6 : 1;
-    /* 0x00 */ u32 x0_7 : 1;
-    /* 0x01 */ u32 x1_0 : 1;
-    /* 0x01 */ u32 x1_1 : 1;
-    /* 0x01 */ u32 x1_2 : 1;
-    /* 0x01 */ u32 x1_3 : 1;
-    /* 0x01 */ u32 x1_4 : 1;
-    /* 0x01 */ u32 x1_5 : 3;
+    /* 0x00 */ u16 x0_0 : 3;
+    /* 0x00 */ u16 x0_3 : 3;
+    /* 0x00 */ u16 x0_6 : 1;
+    /* 0x00 */ u16 x0_7 : 1;
+    /* 0x01 */ u16 x1_0 : 1;
+    /* 0x01 */ u16 x1_1 : 1;
+    /* 0x01 */ u16 x1_2 : 1;
+    /* 0x01 */ u16 x1_3 : 1;
+    /* 0x01 */ u16 x1_4 : 1;
+    /* 0x01 */ u16 x1_5 : 3;
     /* 0x02 */ u8 is_teams;
     /* 0x03 */ s8 item_freq;
     /* 0x04 */ s8 sd_penalty;

@@ -10,6 +10,7 @@
 #define GALE01_021CE8
 
 #include <Runtime/platform.h>
+#include <dat_macros.h>
 
 #include <sysdolphin/baselib/forward.h>
 
@@ -34,7 +35,7 @@
 
 struct refract_data_t {
     u8 x0;
-    f32* x4;
+    f32* x4 DAT_COUNT(x0 * 2);
 };
 
 #endif
