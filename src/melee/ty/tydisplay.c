@@ -2398,16 +2398,14 @@ s32 tyDisplay_8031C454(s32 arg0)
     HSD_Archive* temp2;
     TyDspArchNames names1;
     TyDspArchNames names2;
-    const TyDspNameTables* temp;
+    u8 pad_a[4];
     TyDspArchNames names3;
     TyDspEntry* entry;
     u8 idx;
     s32 result;
     HSD_Archive** archArr;
-    const TyDspNameTables* tables;
+    u8 pad_b[4];
 
-    PAD_STACK(0x4);
-    tables = (TyDspNameTables const*) &_tyDisplay_803B8988;
     result = 0;
     archArr = _tyDisplay_804A2DE8;
 
@@ -2420,10 +2418,9 @@ s32 tyDisplay_8031C454(s32 arg0)
     entry = tyDisplay_8031B9DC(arg0);
     idx = entry->x04;
 
-    temp = tables;
     if (archArr[idx] == NULL) {
         idx = entry->x04;
-        names1 = temp->arch_names;
+        names1 = _tyDisplay_803B8AE0;
         if ((s8) idx == -1) {
             idx = 0;
         }
@@ -2434,13 +2431,13 @@ s32 tyDisplay_8031C454(s32 arg0)
     }
 
     if (archArr[42] == NULL) {
-        names2 = tables->arch_names;
+        names2 = _tyDisplay_803B8AE0;
         archArr[42] = lbArchive_LoadSymbols(names2.entries[42], NULL);
     }
     temp2 = archArr[41];
     if (temp2 == NULL) {
         do {
-            names3 = temp->arch_names;
+            names3 = _tyDisplay_803B8AE0;
             archArr[41] = lbArchive_LoadSymbols(names3.entries[41], 0L);
         } while (entry->x04 * 0);
     }
@@ -2467,8 +2464,6 @@ HSD_JObj* tyDisplay_8031C5E4(s32 arg0)
     HSD_JObj* root;
     HSD_JObj* child;
     u8 cat;
-    const TyDspNameTables* tables =
-        (TyDspNameTables const*) &_tyDisplay_803B8988;
 
     HSD_Archive** archives = _tyDisplay_804A2DE8;
     u8 _3[4];
@@ -2483,7 +2478,7 @@ HSD_JObj* tyDisplay_8031C5E4(s32 arg0)
     {
         u8 c = entry->x04;
         cat = c;
-        jobj_names1 = *(TyDspArchNames*) tables->jobj_names;
+        jobj_names1 = _tyDisplay_803B8988;
         if ((s8) c == -1) {
             cat = 0;
         }
@@ -2495,7 +2490,7 @@ HSD_JObj* tyDisplay_8031C5E4(s32 arg0)
     {
         u8 c = entry->x04;
         cat = c;
-        matanim_names1 = *(TyDspArchNames*) tables->matanim_names;
+        matanim_names1 = _tyDisplay_803B8A34;
         if ((s8) c == -1) {
             cat = 0;
         }
@@ -2506,11 +2501,11 @@ HSD_JObj* tyDisplay_8031C5E4(s32 arg0)
     HSD_JObjSetTranslateX(child, entry->x08);
     HSD_JObjSetTranslateZ(child, entry->x0C);
 
-    jobj_names2 = *(TyDspArchNames*) tables->jobj_names;
+    jobj_names2 = _tyDisplay_803B8988;
     HSD_JObjAddChild(root, HSD_JObjLoadJoint(un_8031C5E4_inline(
                                archives, 42, jobj_names2.entries[42])));
 
-    jobj_names3 = *(TyDspArchNames*) tables->jobj_names;
+    jobj_names3 = _tyDisplay_803B8988;
     HSD_JObjAddChild(root, HSD_JObjLoadJoint(un_8031C5E4_inline(
                                archives, 41, jobj_names3.entries[41])));
 
