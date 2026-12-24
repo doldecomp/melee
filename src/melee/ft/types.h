@@ -42,7 +42,6 @@
 #include <melee/gm/types.h>
 #include <melee/lb/types.h>
 #include <sysdolphin/baselib/mobj.h>
-#include <sysdolphin/baselib/tev.h>
 #include <sysdolphin/baselib/texp.h>
 
 #define FTPART_INVALID 0xFF

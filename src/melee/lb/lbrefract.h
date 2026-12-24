@@ -10,9 +10,10 @@
 #define GALE01_021CE8
 
 #include <Runtime/platform.h>
-#include <dat_macros.h>
 
 #include <sysdolphin/baselib/forward.h>
+
+#include <dat_macros.h>
 
 /* 0222A4 */ void lbRefract_800222A4(void);
 

@@ -1,13 +1,13 @@
 #include "mnhyaku.h"
 
 #include <melee/gm/forward.h>
-#include <melee/gm/gm_1601.h>
 #include <melee/it/forward.h>
 #include <melee/sc/forward.h>
 
 #include "inlines.h"
 #include "mnmain.h"
 #include "types.h"
+#include <melee/gm/gm_1601.h>
 #include <melee/lb/lbarchive.h>
 #include <melee/lb/lbaudio_ax.h>
 #include <melee/sc/types.h>
