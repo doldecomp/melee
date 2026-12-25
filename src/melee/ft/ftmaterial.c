@@ -20,10 +20,8 @@
 #include <sysdolphin/baselib/tev.h>
 #include <sysdolphin/baselib/tobj.h>
 
-typedef char
-    ft_tev_off[(offsetof(struct ft_MObjInfo, tevdesc_tmpl) == 0x50) ? 1 : -1];
-typedef char
-    ft_texp_off[(offsetof(struct ft_MObjInfo, texp_tmpl) == 0xC4) ? 1 : -1];
+ASSERT_OFFSET(struct ft_MObjInfo, tevdesc_tmpl, 0x50);
+ASSERT_OFFSET(struct ft_MObjInfo, texp_tmpl, 0xC4);
 
 struct ft_MObjInfo ftMObj = {
     { ftMaterial_800BF260 },
