@@ -238,7 +238,10 @@ struct ftLoadCommonData {
         x18 DAT_COUNT(FtColAnim_SpycloakStart);
     /// Spycloak animations, IDs 0x7B through 0x80 (#ft_800C0098).
     /* +1C */ struct Fighter_804D653C_t* x1C DAT_COUNT(6);
-    /* +20 */ UNK_T x20;
+    /* +20 */ struct ftLoadCommonData_x20 {
+        HSD_Joint* joint;
+        HSD_AnimJoint* anim_joint;
+    }* x20;
     /// By #Fighter::dmg's @c x18F8
     /* +24 */ struct ftDamageShifts* x24 DAT_COUNT(3);
     /* +28 */ struct Fighter_ShakeTable_t* grab_mash_shake;

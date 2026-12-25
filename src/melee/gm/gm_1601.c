@@ -4093,6 +4093,8 @@ f32 gm_80168B34(CharacterKind ckind, int arg1, int arg2)
         base = 0xE;
     } else if (ckind > CKind_Seak) {
         base = ckind - 1;
+    } else {
+        base = ckind;
     }
     return base + arg2 * 30;
 }

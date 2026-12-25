@@ -41,6 +41,8 @@
 #include <melee/ft/kinds/ftZelda/types.h>
 #include <melee/gm/types.h>
 #include <melee/lb/types.h>
+#include <sysdolphin/baselib/mobj.h>
+#include <sysdolphin/baselib/texp.h>
 
 #define FTPART_INVALID 0xFF
 
@@ -2391,6 +2393,12 @@ struct ftCo_803C6594_t {
     /* 48 */ f32 x48;
     /* 4C */ f32 x4C;
     /* 50 */ struct ftCo_803C6594_t* next;
+};
+
+struct ft_MObjInfo {
+    /* +00 */ HSD_MObjInfo parent;
+    /* +50 */ HSD_TevDesc tevdesc_tmpl;
+    /* +C4 */ HSD_TECnst texp_tmpl;
 };
 
 #endif

@@ -377,7 +377,7 @@ void ftParts_80074194(Fighter* fighter, FighterBone* bone, HSD_JObj* jobj,
         fighter->dobj_list.data[*dobj_index] = dobj;
         mobj = dobj != NULL ? dobj->mobj : NULL;
         if (mobj != NULL) {
-            hsdChangeClass(mobj, &ftMObj);
+            hsdChangeClass(mobj, &ftMObj.parent);
         }
         dobj = dobj != NULL ? dobj->next : NULL;
         dobj_count++;
@@ -956,7 +956,7 @@ void ftParts_80075650(Fighter_GObj* arg0, HSD_JObj* jobj, DObjList* arg2)
             arg2->data[var_r30] = dobj;
             temp_r0 = dobj->mobj;
             if (temp_r0 != NULL) {
-                hsdChangeClass(temp_r0, &ftMObj);
+                hsdChangeClass(temp_r0, &ftMObj.parent);
             }
             if (dobj != NULL) {
                 var_r0 = dobj->next;

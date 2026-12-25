@@ -851,8 +851,17 @@ typedef struct itGamewatchchefAttrEntry {
     /* +10 */ f32 x10;
 } itGamewatchchefAttrEntry;
 
+typedef struct itGamewatchAttributes_x0 {
+    /* +0 */ u16 x0;
+    /* +2 */ u16 x2;
+    /* +4 */ u8* x4 DAT_COUNT(x0);
+    /* +8 */ u16 x8;
+    /* +A */ u16 xA;
+    /* +C */ u8* xC DAT_COUNT(x8);
+} itGamewatchAttributes_x0;
+
 typedef struct itGamewatchchefAttributes {
-    /* +0 */ void* x0;
+    /* +0 */ itGamewatchAttributes_x0* x0;
     /* +4 */ f32 x4;
     /* +8 */ f32 x8;
     /* +C */ f32 xC;
@@ -860,7 +869,7 @@ typedef struct itGamewatchchefAttributes {
 } itGamewatchchefAttributes;
 
 typedef struct itGamewatchAttributes {
-    /* +0 */ void* x0;
+    /* +0 */ itGamewatchAttributes_x0* x0;
 } itGamewatchAttributes;
 
 typedef struct itHinoarashi_ItemVars {

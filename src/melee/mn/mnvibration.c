@@ -1080,20 +1080,20 @@ void mnVibration_Init(int arg0)
     archive = mn_804D6BB8;
 
     lbArchive_LoadSections(
-        archive, &assets[3].joint, "MenMainConVi_Top_joint",
-        &assets[3].animjoint, "MenMainConVi_Top_animjoint", &assets[3].matanim,
-        "MenMainConVi_Top_matanim_joint", &assets[3].shapeanim,
-        "MenMainConVi_Top_shapeanim_joint",
+        archive, &mnVibration_804A0898.joint, "MenMainConVi_Top_joint",
+        &mnVibration_804A0898.animjoint, "MenMainConVi_Top_animjoint",
+        &mnVibration_804A0898.matanim, "MenMainConVi_Top_matanim_joint",
+        &mnVibration_804A0898.shapeanim, "MenMainConVi_Top_shapeanim_joint",
 
-        &assets[1].joint, "MenMainCtlVi_Top_joint", &assets[1].animjoint,
-        "MenMainCtlVi_Top_animjoint", &assets[1].matanim,
-        "MenMainCtlVi_Top_matanim_joint", &assets[1].shapeanim,
-        "MenMainCtlVi_Top_shapeanim_joint",
+        &mnVibration_804A0878.joint, "MenMainCtlVi_Top_joint",
+        &mnVibration_804A0878.animjoint, "MenMainCtlVi_Top_animjoint",
+        &mnVibration_804A0878.matanim, "MenMainCtlVi_Top_matanim_joint",
+        &mnVibration_804A0878.shapeanim, "MenMainCtlVi_Top_shapeanim_joint",
 
-        &assets[2].joint, "MenMainOnoffVi_Top_joint", &assets[2].animjoint,
-        "MenMainOnoffVi_Top_animjoint", &assets[2].matanim,
-        "MenMainOnoffVi_Top_matanim_joint", &assets[2].shapeanim,
-        "MenMainOnoffVi_Top_shapeanim_joint",
+        &mnVibration_804A0888.joint, "MenMainOnoffVi_Top_joint",
+        &mnVibration_804A0888.animjoint, "MenMainOnoffVi_Top_animjoint",
+        &mnVibration_804A0888.matanim, "MenMainOnoffVi_Top_matanim_joint",
+        &mnVibration_804A0888.shapeanim, "MenMainOnoffVi_Top_shapeanim_joint",
 
         &assets[0].joint, "MenMainCursorVi_Top_joint",
 

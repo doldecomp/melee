@@ -13,6 +13,8 @@
 
 #include <sysdolphin/baselib/forward.h>
 
+#include <dat_macros.h>
+
 /* 0222A4 */ void lbRefract_800222A4(void);
 
 /* 02247C */ void lbRefract_8002247C(HSD_CObj*);
@@ -34,7 +36,7 @@
 
 struct refract_data_t {
     u8 x0;
-    f32* x4;
+    f32* x4 DAT_COUNT(x0 * 2);
 };
 
 #endif

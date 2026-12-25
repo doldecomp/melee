@@ -214,7 +214,7 @@ void ft_800C85B8(Fighter_GObj* gobj)
                     {
                         HSD_MObj* mobj = dobj->mobj;
                         if (mobj != NULL) {
-                            hsdChangeClass(mobj, &ftMObj);
+                            hsdChangeClass(mobj, &ftMObj.parent);
                         }
                     }
                     dobj = dobj != NULL ? dobj->next : NULL;

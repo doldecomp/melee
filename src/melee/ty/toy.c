@@ -6288,7 +6288,6 @@ void Toy_8031234C(s32 arg0)
 {
     u16* saveData;
     u16* stateData;
-    char* toy = (char*) &_Toy_804A26B8;
     u16* srcPtr;
     u16* dstPtr;
     s32 i;
@@ -6301,7 +6300,7 @@ void Toy_8031234C(s32 arg0)
     if (arg0 != 0) {
         s32 category;
         dstPtr = saveData;
-        srcPtr = (u16*) (toy + 0x194);
+        srcPtr = Toy_804A284C;
         for (i = TY_TROPHY_COUNT; i != 0; i--) {
             u16 flags = srcPtr[5];
             if (flags & 0x8000) {
@@ -6312,7 +6311,7 @@ void Toy_8031234C(s32 arg0)
             dstPtr++;
         }
 
-        *stateData = *(u16*) (toy + 0x19A);
+        *stateData = Toy_804A284C[3];
 
         for (category = 0; category < 9; category++) {
             if ((u32) category > 1U && category != 8 && category != 3 &&
@@ -6329,12 +6328,12 @@ void Toy_8031234C(s32 arg0)
             }
         }
 
-        *gmMainLib_GetTrophyCount() = *(s16*) (toy + 0x3EC);
+        *gmMainLib_GetTrophyCount() = *(s16*) &Toy_804A284C[0x12C];
     } else {
-        *(u16*) (toy + 0x19A) = *stateData;
-        *(u16*) (toy + 0x19C) = 0;
-        memcpy(toy + 0x19E, saveData, 0x24A);
-        *(s16*) (toy + 0x3EC) = *gmMainLib_GetTrophyCount();
+        Toy_804A284C[3] = *stateData;
+        Toy_804A284C[4] = 0;
+        memcpy(&Toy_804A284C[5], saveData, 0x24A);
+        *(s16*) &Toy_804A284C[0x12C] = *gmMainLib_GetTrophyCount();
     }
 }
 

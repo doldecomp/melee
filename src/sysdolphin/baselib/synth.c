@@ -515,7 +515,7 @@ void HSD_SynthSFXBankDeflag(int bank_id)
         offset += vpb->userContext;
         vpb = vpb->next;
     }
-    HSD_Synth_804C2AE0[bank_id + 0x80 / 4] = (void*) offset;
+    hsd_SynthSFXBank[bank_id] = offset;
 }
 
 void HSD_SynthSFXBankDeflagSync(void)
